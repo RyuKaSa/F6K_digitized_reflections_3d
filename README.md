@@ -4,7 +4,7 @@
 (0, k, k+1), (0, 1, 2k+1), (1, k, k+1) for k = 0, 1, 2, …, or (1, 1, 1), (2, 3, 5), (3, 4, 7).
 For these vectors, the digitized reflection is its own inverse.
 
-**Relation to the conjecture:** this list differs from Conjecture 2 of Breuils, Kenmochi, Andres and Sugimoto ([DGMM 2022](https://link.springer.com/chapter/10.1007/978-3-031-30923-6_4), [HAL](https://hal.science/hal-03764839)). The conjecture is false as stated. For example, (4, 5, 9) is in the paper's list but is not bijective, and (1, 1, 1) and (1, 4, 5) are bijective but are not in the paper's list. See [verification.md](verification.md).
+**Relation to the conjecture:** this list differs from Conjecture 2 of Breuils, Kenmochi, Andres and Sugimoto ([DGMM 2022](https://link.springer.com/chapter/10.1007/978-3-031-30923-6_4), [HAL](https://hal.science/hal-03764839)). The conjecture is false as stated. Proposition 5 of the paper fails in both directions inside π3 ∩ Δ (π3: z = x + y). (4, 5, 9) is listed but not bijective, and the whole family (1, 2k, 2k+1), k ≥ 2, is bijective but not listed. Separately, (1, 1, 1) is bijective but lies outside the paper's search domain Δ. See [verification.md](verification.md).
 
 | Check | Status |
 |---|---|

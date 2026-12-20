@@ -29,12 +29,14 @@ Conjecture 2: R_m is bijective iff m is one of the vectors of Propositions 3, 4 
 
 The Lean list is (0, k, k+1), (0, 1, 2k+1), (1, k, k+1), (1, 1, 1), (2, 3, 5), (3, 4, 7).
 
-Differences, with independent checks (Python, exact integer arithmetic, not using the Lean file):
-- **In the paper's list, not bijective:** (k, k+1, 2k+1) for k ≥ 4. Example (4, 5, 9): the voxels (−2, 0, −1) and (−2, −1, −1) both go to (−1, 1, 2). The exact images are (−0.885, 1.393, 1.508) and (−0.557, 0.803, 2.246); both round to (−1, 1, 2). (5, 6, 11) also has a collision. Only k = 1, 2, 3 ((1,2,3), (2,3,5), (3,4,7)) are bijective.
-- **Bijective, not in the paper's list:** (1, k, k+1) for even k ≥ 4, e.g. (1, 4, 5) and (1, 6, 7), which lie in the paper's plane π3 (z = x + y); and (1, 1, 1), which is in no plane π1, π2, π3. No collision was found in the box [−12, 12]³, and the map is its own inverse there. Lean proves bijectivity for all of them.
-- **Domain:** the paper's domain Δ = {x ≥ 0, y ≥ 0, z ≥ x + y} is not a fundamental domain of the octahedral symmetry. For example, no symmetric image of (1, 1, 1) lies in Δ. This explains how (1, 1, 1) can be missing from the paper's list.
+Differences, with independent checks (Python, exact integer arithmetic, not using the Lean file). π3 is the plane z = x + y (paper, PDF p. 8), and Δ = {x ≥ 0, y ≥ 0, z ≥ x + y}.
 
-**Conclusion of level 2:** the Lean theorem is a correct formalization of the question "which integer normal vectors give a bijective digitized reflection". Its answer shows that Conjecture 2 is false as stated, and also that Proposition 5 of the paper is false for (4, 5, 9) and (1, 4, 5). It is a disproof of the conjecture with a corrected classification, not a proof of the conjecture.
+- **Proposition 5 fails in both directions inside π3 ∩ Δ.**
+  - *Listed but not bijective:* (k, k+1, 2k+1) for k ≥ 4. Example (4, 5, 9): the voxels (−2, 0, −1) and (−2, −1, −1) both go to (−1, 1, 2). The exact images are (−0.885, 1.393, 1.508) and (−0.557, 0.803, 2.246). (5, 6, 11) also has a collision. In this family only k = 1, 2, 3 ((1,2,3), (2,3,5), (3,4,7)) are bijective.
+  - *Bijective but not listed:* the family (1, 2k, 2k+1) for all k ≥ 2: (1, 4, 5), (1, 6, 7), (1, 8, 9), … These vectors lie in π3 ∩ Δ. Proposition 5 lists only (1, 2k+1, 2k+2) (odd middle coordinate) and (1, 2, 3). Lean proves that every (1, k, k+1) is bijective. Numerically, (1, 4, 5) and (1, 6, 7) show no collision in the box [−12, 12]³, and the map is its own inverse there.
+- **Outside Δ:** (1, 1, 1) is bijective (Lean, and numerically as above). The paper's domain Δ is not a fundamental domain of the octahedral symmetry: no symmetric image of (1, 1, 1) lies in Δ. This explains why (1, 1, 1) is missing from the paper's list. It is the only vector of the Lean list that Δ explains.
+
+**Conclusion of level 2:** the Lean theorem is a correct formalization of the question "which integer normal vectors give a bijective digitized reflection". Its answer shows that Conjecture 2 is false as stated, and that Proposition 5 of the paper fails in both directions inside π3 ∩ Δ. It is a disproof of the conjecture with a corrected classification, not a proof of the conjecture.
 
 - **Limits of this review:** it was done by an AI model of the same family that wrote the proof. The counterexamples above can be checked by hand or with any computer algebra system. This review does not replace level 3.
 
