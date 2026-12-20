@@ -3818,5 +3818,31 @@ theorem classification : Statement := by
 theorem listed_is_own_inverse (m : Voxel) (h : Listed m) (p : Voxel) : reflect m (reflect m p) = p :=
   listed_two h p
 
+/-! ## Counterexamples to Proposition 5 of Breuils et al. (2022)
+
+Proposition 5 of the paper lists (k, k+1, 2k+1) for k ≥ 1, which contains (4, 5, 9). It does not list (1, 4, 5).
+Both vectors lie in the plane z = x + y. -/
+
+example : reflect ⟨4,5,9⟩ ⟨-2,0,-1⟩ = ⟨-1,1,2⟩ := rfl       -- exact image: (-0.885, 1.393, 1.508)
+example : reflect ⟨4,5,9⟩ ⟨-2,-1,-1⟩ = ⟨-1,1,2⟩ := rfl      -- exact image: (-0.557, 0.803, 2.246)
+
+/-- `(4,5,9)` is in the list of Proposition 5, but its digitized reflection is not injective.
+The proof uses only the two equalities above, not `classification`. -/
+theorem not_injective_4_5_9 : ¬ Function.Injective (reflect ⟨4,5,9⟩) := by
+  intro h
+  have e1 : reflect ⟨4,5,9⟩ ⟨-2,0,-1⟩ = ⟨-1,1,2⟩ := rfl
+  have e2 : reflect ⟨4,5,9⟩ ⟨-2,-1,-1⟩ = ⟨-1,1,2⟩ := rfl
+  have hy := congrArg Voxel.y (h (e1.trans e2.symm))
+  exact absurd hy (by decide)
+
+/-- `(1,4,5)` is not in the list of Proposition 5, but its digitized reflection is bijective
+(from `classification`). -/
+theorem bijective_1_4_5 :
+    Function.Injective (reflect ⟨1,4,5⟩) ∧ Function.Surjective (reflect ⟨1,4,5⟩) :=
+  (classification ⟨1,4,5⟩ (by decide)).2
+    ⟨1, 1, 4, 5, by decide, Or.inr (Or.inr (Or.inl ⟨4, rfl, rfl, rfl⟩)), List.Perm.refl _⟩
+
 #print axioms classification
 #print axioms listed_is_own_inverse
+#print axioms not_injective_4_5_9
+#print axioms bijective_1_4_5
