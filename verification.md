@@ -51,5 +51,9 @@ Differences, with independent checks (Python, exact integer arithmetic, not usin
 
 ## Level 3: human review (RyuKaSa)
 
-- **Status:** not yet.
-- **What to read:** `proof/Proof.lean` lines 14-55 (definitions, list, `Statement`, three tests) and lines 3806-3822 (final theorems), next to Definitions 1, 3, 4, Propositions 3-5 and Conjecture 2 of the paper. Check by hand the collision of (4, 5, 9).
+- **Status:** passed, 2026-12-20.
+- **Read:** the statement (`proof/Proof.lean` lines 14-48) and the final theorems.
+- **Compared:** the definitions with Definitions 1, 3 and 4 of the paper.
+- **Checked by hand:** the (4, 5, 9) collision.
+- **Reviewer:** RyuKaSa. Background in machine learning, not in digital geometry.
+- **Expert review:** not yet. S. Breuils was contacted on 2026-12-20.

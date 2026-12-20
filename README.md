@@ -13,7 +13,7 @@ The proof of Proposition 5 appears to reduce the 3D condition to the 2D conditio
 |---|---|
 | 1. Lean kernel | Passed (Lean 4.29.0, standard axioms only) |
 | 2. Statement fidelity (Claude, AI) | Passed for the definitions. The list differs from the conjecture (see above) |
-| 3. Human review (RyuKaSa) | Not yet |
+| 3. Human review (RyuKaSa) | Passed (not a specialist review) |
 | Novelty | No earlier proof found (see novelty.md) |
 
 - [problem.md](problem.md): the problem and the theorem
