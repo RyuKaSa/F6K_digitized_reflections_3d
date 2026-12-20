@@ -27,7 +27,7 @@ For these vectors, the rounded reflection is its own inverse: apply it two times
 
 Example: (1,1,3) is not in the list. The voxels (0,0,-1) and (0,0,-2) both go to (1,1,1).
 
-> _Editor's note (not part of the original text): this list is **not** the list of Conjecture 2 of Breuils, Kenmochi, Andres and Sugimoto (DGMM 2022, Propositions 3-5). The paper's family (k, k+1, 2k+1) contains (4, 5, 9), which is not bijective: the voxels (-2, 0, -1) and (-2, -1, -1) both go to (-1, 1, 2). The paper's list does not contain (1, 1, 1), (1, 4, 5) or (1, 6, 7), which are bijective. Thus the theorem disproves Conjecture 2 as stated and gives the correct list for integer normal vectors. See [verification.md](verification.md)._
+> _Editor's note (not part of the original text): this list is **not** the list of Conjecture 2 of Breuils, Kenmochi, Andres and Sugimoto (DGMM 2022, Propositions 3-5). The paper's listed family (k, k+1, 2k+1) fails for k ≥ 4: for (4, 5, 9), the voxels (-2, 0, -1) and (-2, -1, -1) both go to (-1, 1, 2). The paper's list misses the bijective vectors (1, 1, 1), (1, 1, 2) and the family (1, 2k, 2k+1) for k ≥ 2. Thus the theorem disproves Conjecture 2 as stated and gives the correct list for integer normal vectors. See [verification.md](verification.md)._
 
 ## Why it is useful
 

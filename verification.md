@@ -34,7 +34,16 @@ Differences, with independent checks (Python, exact integer arithmetic, not usin
 - **Proposition 5 fails in both directions inside π3 ∩ Δ.**
   - *Listed but not bijective:* (k, k+1, 2k+1) for k ≥ 4. Example (4, 5, 9): the voxels (−2, 0, −1) and (−2, −1, −1) both go to (−1, 1, 2). The exact images are (−0.885, 1.393, 1.508) and (−0.557, 0.803, 2.246). (5, 6, 11) also has a collision. In this family only k = 1, 2, 3 ((1,2,3), (2,3,5), (3,4,7)) are bijective.
   - *Bijective but not listed:* the family (1, 2k, 2k+1) for all k ≥ 2: (1, 4, 5), (1, 6, 7), (1, 8, 9), … These vectors lie in π3 ∩ Δ. Proposition 5 lists only (1, 2k+1, 2k+2) (odd middle coordinate) and (1, 2, 3). Lean proves that every (1, k, k+1) is bijective. Numerically, (1, 4, 5) and (1, 6, 7) show no collision in the box [−12, 12]³, and the map is its own inverse there.
+- **Boundary case:** read literally, Proposition 5 (k ∈ N*) does not list (1, 1, 2). Its families 2 and 4 give (1, 1, 2) at k = 0. No octahedral symmetry maps it to a vector of Propositions 3 or 4, because those vectors have a zero coordinate. Lean proves (1, 1, 2) bijective. This is probably a range slip.
 - **Outside Δ:** (1, 1, 1) is bijective (Lean, and numerically as above). The paper's domain Δ is not a fundamental domain of the octahedral symmetry: no symmetric image of (1, 1, 1) lies in Δ. This explains why (1, 1, 1) is missing from the paper's list. It is the only vector of the Lean list that Δ explains.
+
+### Where the proof of Proposition 5 fails
+
+- The proof (PDF p. 10) maps m = (a, b, a+b) to the 2D vector (a, b) by orthogonal projection, and says that Propositions 3 and 4 extend to it. This step is false in both directions.
+- (4, 5) is bijective in 2D (Proposition 2: a = k, b = k+1), but (4, 5, 9) is not bijective in 3D (collision above).
+- (1, 4) is not bijective in 2D: (−4, −4) and (−4, −3) both go to (−2, 5). Checked with integer arithmetic: for m = (1, 4), m·m = 17, and the exact images are (−28/17, 92/17) ≈ (−1.647, 5.412) and (−36/17, 77/17) ≈ (−2.118, 4.529). But (1, 4, 5) is bijective in 3D (Lean).
+- The list of Proposition 5 is exactly the 2D list (k, k+1), (1, 2k+1) (and the same with the coordinates exchanged) lifted by (a, b) → (a, b, a+b). Both errors come from this one step.
+- Propositions 3 and 4 agree with the Lean list: together they give (0, k, k+1) and (0, 1, 2k+1) up to symmetry.
 
 **Conclusion of level 2:** the Lean theorem is a correct formalization of the question "which integer normal vectors give a bijective digitized reflection". Its answer shows that Conjecture 2 is false as stated, and that Proposition 5 of the paper fails in both directions inside π3 ∩ Δ. It is a disproof of the conjecture with a corrected classification, not a proof of the conjecture.
 
