@@ -4,7 +4,10 @@
 (0, k, k+1), (0, 1, 2k+1), (1, k, k+1) for k = 0, 1, 2, …, or (1, 1, 1), (2, 3, 5), (3, 4, 7).
 For these vectors, the digitized reflection is its own inverse.
 
-**Relation to the conjecture:** this list differs from Conjecture 2 of Breuils, Kenmochi, Andres and Sugimoto ([DGMM 2022](https://link.springer.com/chapter/10.1007/978-3-031-30923-6_4), [HAL](https://hal.science/hal-03764839)). The conjecture is false as stated. Proposition 5 of the paper fails in both directions inside π3 ∩ Δ (π3: z = x + y). (4, 5, 9) is listed but not bijective, and the whole family (1, 2k, 2k+1), k ≥ 2, is bijective but not listed. Separately, (1, 1, 1) is bijective but lies outside the paper's search domain Δ. See [verification.md](verification.md).
+**Relation to the conjecture:** this list differs from Conjecture 2 of Breuils, Kenmochi, Andres and Sugimoto ([DGMM 2022](https://link.springer.com/chapter/10.1007/978-3-031-30923-6_4), [HAL](https://hal.science/hal-03764839)). The conjecture is false as stated. Proposition 5 of the paper fails in both directions inside π3 ∩ Δ (π3: z = x + y). (4, 5, 9) is listed but not bijective, and the whole family (1, 2k, 2k+1), k ≥ 2, is bijective but not listed. Separately, (1, 1, 1) is bijective but lies outside the paper's search domain Δ. The Lean file proves both counterexamples as separate theorems: `not_injective_4_5_9` (by direct computation, without the classification) and `bijective_1_4_5`.
+The proof of Proposition 5 appears to reduce the 3D condition to the 2D condition I2 by projection; this reduction fails in both directions (counterexamples (4, 5) / (4, 5, 9) and (1, 4) / (1, 4, 5)). See [verification.md](verification.md).
+
+**Authors:** S. Breuils contacted by email on 2026-12-20, before any arXiv note. Status: awaiting reply.
 
 | Check | Status |
 |---|---|
@@ -31,6 +34,8 @@ Lean 4.29.0, core library only (no Mathlib). It takes about 1 to 3 minutes. The 
 ```
 'classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'listed_is_own_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'not_injective_4_5_9' does not depend on any axioms
+'bijective_1_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Credit and license
